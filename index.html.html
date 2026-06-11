@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>TrustNet — Trust Infrastructure Platform</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    /* Light mode palette */
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --surface2: #f0f1f6;
+    --surface3: #e6e8f0;
+    --border: #e0e3ed;
+    --border2: #c8ccd8;
+    --accent: #3b6fff;
+    --accent-dim: rgba(59,111,255,0.10);
+    --accent-glow: rgba(59,111,255,0.18);
+    --green: #16a34a;
+    --green-dim: rgba(22,163,74,0.10);
+    --red: #dc2626;
+    --red-dim: rgba(220,38,38,0.10);
+    --amber: #d97706;
+    --amber-dim: rgba(217,119,6,0.10);
+    --text: #111827;
+    --text2: #4b5563;
+    --text3: #9ca3af;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── LANDING ── */
+  .landing { min-height: 100vh; display: flex; flex-direction: column; background: #fff; }
+  .landing-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: #fff; position: sticky; top: 0; z-index: 50;
+  }
+  .wordmark { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--text); }
+  .wordmark span { color: var(--accent); }
+  .landing-nav-links { display: flex; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500; cursor: pointer; border: none;
+    transition: all 0.15s; font-family: 'Inter', sans-serif; text-decoration: none;
+  }
+  .btn-ghost {
+    background: transparent; color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+  .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .btn-primary:hover { background: #2a5aff; }
+  .btn-danger { background: var(--red); color: #fff; border: 1px solid var(--red); }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-success { background: var(--green); color: #fff; border: 1px solid var(--green); }
+  .btn-success:hover { background: #15803d; }
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+  .btn-lg { padding: 12px 28px; font-size: 15px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .hero {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 80px 24px;
+    background: linear-gradient(180deg, #fff 0%, #f5f7ff 100%);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-dim); border: 1px solid rgba(59,111,255,0.25);
+    color: var(--accent); padding: 5px 14px; border-radius: 99px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 64px); font-weight: 700;
+    line-height: 1.08; letter-spacing: -2px; margin-bottom: 20px; max-width: 820px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { color: var(--text2); font-size: 17px; max-width: 520px; margin-bottom: 40px; line-height: 1.65; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  .portals {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; padding: 0 48px 80px; max-width: 1100px; margin: 0 auto; width: 100%;
+  }
+  .portal-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; cursor: pointer;
+    transition: all 0.15s; position: relative; overflow: hidden;
+  }
+  .portal-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, var(--accent));
+  }
+  .portal-card:hover {
+    border-color: var(--border2); background: var(--surface2);
+    transform: translateY(-2px); box-shadow: var(--shadow-md);
+  }
+  .portal-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 14px;
+  }
+  .portal-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .portal-card p { color: var(--text2); font-size: 13px; line-height: 1.5; }
+
+  /* ── APP SHELL ── */
+  .app { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 240px; background: var(--surface); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; flex-shrink: 0;
+    position: fixed; top: 0; bottom: 0; left: 0;
+    z-index: 100; overflow-y: auto; transition: transform 0.25s ease;
+  }
+  .sidebar-header {
+    padding: 20px 20px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .portal-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 4px; }
+  .sidebar-nav { flex: 1; padding: 12px 0; }
+  .nav-section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); padding: 12px 20px 6px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 20px;
+    color: var(--text2); cursor: pointer; font-size: 13.5px; font-weight: 500;
+    border-left: 2px solid transparent; transition: all 0.12s;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: var(--accent-dim); color: var(--accent); border-left-color: var(--accent); }
+  .nav-item .nav-icon { font-size: 15px; width: 18px; text-align: center; }
+  .nav-badge {
+    margin-left: auto; background: var(--red); color: #fff;
+    font-size: 10px; font-weight: 700; padding: 2px 6px;
+    border-radius: 99px; min-width: 18px; text-align: center;
+  }
+  .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--border); }
+  .user-pill { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .user-info { flex: 1; min-width: 0; }
+  .user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-role { font-size: 11px; color: var(--text3); }
+
+  .main-content { flex: 1; margin-left: 240px; display: flex; flex-direction: column; min-height: 100vh; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px; border-bottom: 1px solid var(--border);
+    background: var(--surface); position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-title { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+  /* Mobile hamburger */
+  .hamburger {
+    display: none; background: transparent; border: 1px solid var(--border);
+    border-radius: 6px; width: 34px; height: 34px; cursor: pointer;
+    align-items: center; justify-content: center; font-size: 16px; color: var(--text2);
+    flex-shrink: 0;
+  }
+
+  .sidebar-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+    z-index: 99; backdrop-filter: blur(2px);
+  }
+
+  .page { padding: 28px; flex: 1; }
+
+  /* ── STATS / CARDS ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .stat-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 8px; }
+  .stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .stat-sub { font-size: 12px; color: var(--text3); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; }
+  .card-body { padding: 20px; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  thead th {
+    background: var(--surface2); padding: 10px 16px; text-align: left;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--text3); border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 13px 16px; font-size: 13.5px; color: var(--text); vertical-align: middle; }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .badge-active { background: var(--red-dim); color: var(--red); border: 1px solid rgba(220,38,38,0.2); }
+  .badge-resolved { background: var(--green-dim); color: var(--green); border: 1px solid rgba(22,163,74,0.2); }
+  .badge-pending { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(217,119,6,0.2); }
+  .badge-disputed { background: rgba(147,51,234,0.08); color: #7c3aed; border: 1px solid rgba(147,51,234,0.2); }
+  .badge-rejected { background: var(--surface3); color: var(--text3); border: 1px solid var(--border); }
+  .badge-verified { background: var(--green-dim); color: var(--green); border: 1px solid rgba(22,163,74,0.2); }
+  .badge-basic { background: var(--surface3); color: var(--text2); border: 1px solid var(--border); }
+  .badge-business { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(59,111,255,0.2); }
+  .badge-enterprise { background: rgba(147,51,234,0.08); color: #7c3aed; border: 1px solid rgba(147,51,234,0.2); }
+
+  /* ── FORMS ── */
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .form-control {
+    width: 100%; padding: 10px 14px; background: var(--surface2);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    color: var(--text); font-size: 13.5px; font-family: 'Inter', sans-serif;
+    transition: border-color 0.15s; outline: none;
+  }
+  .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); background: #fff; }
+  .form-control::placeholder { color: var(--text3); }
+  select.form-control { cursor: pointer; }
+  textarea.form-control { resize: vertical; min-height: 90px; }
+  .form-hint { font-size: 11px; color: var(--text3); margin-top: 5px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200; padding: 20px; backdrop-filter: blur(4px);
+  }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    box-shadow: var(--shadow-md);
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 24px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--surface); z-index: 10;
+  }
+  .modal-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; }
+  .modal-body { padding: 24px; }
+  .modal-footer {
+    padding: 16px 24px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 10px;
+    position: sticky; bottom: 0; background: var(--surface);
+  }
+  .close-btn {
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
+    cursor: pointer; color: var(--text2); font-size: 14px; transition: all 0.12s;
+  }
+  .close-btn:hover { background: var(--surface3); color: var(--text); }
+
+  /* ── MISC ── */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; }
+  .section-sub { font-size: 13px; color: var(--text2); margin-top: 3px; }
+
+  .empty-state { text-align: center; padding: 60px 24px; }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.35; }
+  .empty-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .empty-sub { color: var(--text2); font-size: 13px; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  .tag {
+    display: inline-flex; align-items: center;
+    padding: 2px 9px; background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 4px;
+    font-size: 11px; font-weight: 500; color: var(--text2); margin-right: 4px;
+  }
+
+  .alert {
+    padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px;
+    margin-bottom: 16px; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .alert-warning { background: var(--amber-dim); border: 1px solid rgba(217,119,6,0.25); color: var(--amber); }
+  .alert-success { background: var(--green-dim); border: 1px solid rgba(22,163,74,0.25); color: var(--green); }
+  .alert-info { background: var(--accent-dim); border: 1px solid rgba(59,111,255,0.25); color: var(--accent); }
+  .alert-danger { background: var(--red-dim); border: 1px solid rgba(220,38,38,0.25); color: var(--red); }
+
+  .progress-bar-wrap { height: 6px; background: var(--surface3); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .progress-bar { height: 100%; border-radius: 99px; background: var(--accent); transition: width 0.3s; }
+
+  .record-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; margin-bottom: 12px; border-left: 3px solid var(--record-color, var(--border));
+  }
+  .record-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; gap: 12px; }
+  .record-title { font-weight: 600; font-size: 14px; }
+  .record-meta { font-size: 12px; color: var(--text2); margin-top: 4px; }
+  .record-detail { font-size: 13px; color: var(--text2); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+  .cert-card {
+    background: linear-gradient(135deg, #f5f7ff 0%, #eef1fb 100%);
+    border: 1px solid var(--accent); border-radius: 12px; padding: 28px;
+    position: relative; overflow: hidden; max-width: 480px;
+  }
+  .cert-card::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: var(--accent-glow);
+  }
+  .cert-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .cert-seal {
+    width: 44px; height: 44px; background: var(--accent); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .cert-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; text-transform: uppercase; }
+  .cert-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; }
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .cert-field-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); margin-bottom: 3px; }
+  .cert-field-value { font-size: 13px; font-weight: 500; }
+  .cert-id { font-size: 11px; font-family: 'Space Grotesk', sans-serif; color: var(--text3); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border2); }
+
+  .search-bar { display: flex; gap: 8px; margin-bottom: 20px; }
+  .search-bar .form-control { flex: 1; }
+
+  .review-panel { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .review-actions { display: flex; flex-direction: column; gap: 10px; }
+  .action-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+  .action-card-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); margin-bottom: 12px; }
+
+  .timeline { list-style: none; }
+  .timeline-item { display: flex; gap: 12px; padding-bottom: 16px; position: relative; }
+  .timeline-item:not(:last-child)::before {
+    content: ''; position: absolute; left: 15px; top: 30px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0;
+  }
+  .timeline-content { flex: 1; padding-top: 4px; }
+  .timeline-title { font-size: 13px; font-weight: 500; }
+  .timeline-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  .tab-bar { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+  .tab-item {
+    padding: 10px 18px; font-size: 13px; font-weight: 500; color: var(--text2);
+    cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.12s; display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  .tab-item:hover { color: var(--text); }
+  .tab-item.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-count {
+    background: var(--surface3); border-radius: 99px; font-size: 10px;
+    font-weight: 700; padding: 1px 6px; min-width: 18px; text-align: center;
+  }
+  .tab-item.active .tab-count { background: var(--accent-dim); color: var(--accent); }
+
+  .search-result-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 12px; cursor: pointer; transition: all 0.15s;
+  }
+  .search-result-card:hover { border-color: var(--accent); background: var(--surface2); box-shadow: var(--shadow); }
+  .src-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .src-avatar {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--surface3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; flex-shrink: 0; font-family: 'Space Grotesk', sans-serif;
+    color: var(--accent);
+  }
+  .src-name { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; }
+  .src-id { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .src-records { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+  .notice-box {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 14px; font-size: 13px; color: var(--text2); margin-bottom: 16px;
+  }
+  .notice-box strong { color: var(--text); }
+
+  .step-indicator { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; }
+  .step { display: flex; align-items: center; gap: 8px; flex: 1; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--surface3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0; transition: all 0.2s;
+  }
+  .step.active .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step.done .step-num { background: var(--green); border-color: var(--green); color: #fff; }
+  .step-label { font-size: 12px; font-weight: 500; color: var(--text3); }
+  .step.active .step-label { color: var(--text); }
+  .step.done .step-label { color: var(--green); }
+  .step-line { flex: 1; height: 1px; background: var(--border); max-width: 40px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .evidence-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); margin-bottom: 8px; font-size: 13px;
+  }
+  .evidence-icon { font-size: 16px; flex-shrink: 0; }
+
+  .tier-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .tier-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; position: relative; }
+  .tier-card.current { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+  .tier-card.current::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); border-radius: 10px 10px 0 0; }
+  .tier-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .tier-price { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); }
+  .tier-price span { font-size: 12px; color: var(--text3); font-weight: 400; }
+  .tier-features { list-style: none; margin-top: 14px; }
+  .tier-features li { font-size: 12px; color: var(--text2); padding: 4px 0; display: flex; align-items: center; gap: 7px; }
+  .tier-features li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 11px; }
+  .tier-features li.off { color: var(--text3); }
+  .tier-features li.off::before { content: '—'; color: var(--text3); }
+
+  .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: var(--surface3); border-radius: 99px; cursor: pointer; transition: 0.2s; border: 1px solid var(--border); }
+  .slider::before { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--text3); left: 2px; bottom: 2px; transition: 0.2s; }
+  input:checked + .slider { background: var(--accent); border-color: var(--accent); }
+  input:checked + .slider::before { transform: translateX(18px); background: #fff; }
+
+  .inline-avatar { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* ── TOAST ── */
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .toast {
+    background: var(--text); color: #fff; padding: 12px 16px; border-radius: 8px;
+    font-size: 13px; font-weight: 500; box-shadow: var(--shadow-md);
+    animation: toast-in 0.25s ease; max-width: 320px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.success { background: var(--green); }
+  .toast.error { background: var(--red); }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── CONFIRM DIALOG ── */
+  .confirm-dialog {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    width: 100%; max-width: 360px; padding: 28px; box-shadow: var(--shadow-md);
+    text-align: center;
+  }
+  .confirm-icon { font-size: 36px; margin-bottom: 12px; }
+  .confirm-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .confirm-msg { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 24px; }
+  .confirm-btns { display: flex; gap: 10px; justify-content: center; }
+
+  /* Upload drop zone */
+  .drop-zone {
+    border: 2px dashed var(--border); border-radius: 8px; padding: 28px;
+    text-align: center; color: var(--text3); font-size: 13px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .drop-zone:hover, .drop-zone.dragging { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+  .drop-zone input[type=file] { display: none; }
+
+  /* Quick search chips */
+  .search-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .tier-cards { grid-template-columns: 1fr 1fr; }
+    .three-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    /* Sidebar hidden off-screen on mobile */
+    .sidebar {
+      transform: translateX(-100%);
+      width: 260px;
+      box-shadow: var(--shadow-md);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay.open { display: block; }
+    .main-content { margin-left: 0; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .review-panel { grid-template-columns: 1fr; }
+    .tier-cards { grid-template-columns: 1fr; }
+    .three-col { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr 1fr; }
+    .portals { padding: 0 16px 60px; }
+    .landing-nav { padding: 14px 20px; }
+    .hero { padding: 48px 20px; }
+    .page { padding: 16px; }
+    .topbar { padding: 12px 16px; }
+    .modal-overlay { padding: 0; align-items: flex-end; }
+    .modal { max-height: 92vh; border-radius: 16px 16px 0 0; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .hero p { font-size: 15px; }
+    .hero h1 { letter-spacing: -1px; }
+    .toast-container { left: 16px; right: 16px; bottom: 16px; }
+    .toast { max-width: 100%; }
+    .section-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; width: 100%; }
+    .hero-cta .btn { width: 100%; justify-content: center; }
+    .portals { grid-template-columns: 1fr; }
+    .confirm-dialog { margin: 16px; max-width: calc(100% - 32px); }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef } = React;
+
+// ─── MOCK DATA ──────────────────────────────────────────────────────────────
+
+const RECORDS_INITIAL = [
+  { id: 'R-001', subject: 'Petrus Hamutenya', subjectId: 'NID-890412-0034', category: 'Property Damage', state: 'active', date: '2025-11-12', contributor: 'MegaDrive Fleet', description: 'Subject returned vehicle with a cracked windscreen and dented bumper. Repair cost quoted at N$4,800. Subject denied liability and ceased contact.', evidence: ['Repair quote (PDF)', 'Vehicle condition photos x6', 'Rental agreement'] },
+  { id: 'R-002', subject: 'Ndapanda Shipanga', subjectId: 'NID-950223-1122', category: 'Payment Default', state: 'resolved', date: '2025-09-05', contributor: 'AutoRent Namibia', description: 'Two weeks of unpaid weekly rental fees totalling N$2,400. Subject settled full amount after record was filed.', evidence: ['Invoice x2', 'Payment confirmation (settled)'] },
+  { id: 'R-003', subject: 'Jabulani Moyo', subjectId: 'PASS-ZW-4422981', category: 'Fraud', state: 'active', date: '2026-01-18', contributor: 'Windhoek Motor Hire', description: "Subject presented a forged driver's licence. Discovery made during routine document review. Matter referred to NAMPOL.", evidence: ['Copy of forged licence', 'NAMPOL case reference'] },
+  { id: 'R-004', subject: 'Clever Mechanics Ltd', subjectId: 'BRN-2019-00882', category: 'Service Failure', state: 'disputed', date: '2026-02-07', contributor: 'Tuutaleni Nghishidi', description: 'Workshop accepted a N$6,000 deposit for engine rebuild. Work not commenced after 3 months. Multiple cancellations by workshop.', evidence: ['Proof of payment', 'WhatsApp correspondence'] },
+  { id: 'R-005', subject: 'Alfons Swartbooi', subjectId: 'NID-780901-4521', category: 'Misconduct', state: 'pending', date: '2026-03-15', contributor: 'Speedy Deliveries', description: "Driver failed to arrive for scheduled shifts on 5 consecutive occasions and abscondment after receiving a week's salary advance of N$1,800.", evidence: ['Salary advance receipt', 'Shift schedule records', 'WhatsApp messages'] },
+  { id: 'R-006', subject: 'Helvi Nghifikwa', subjectId: 'NID-000507-2299', category: 'Payment Default', state: 'pending', date: '2026-04-02', contributor: 'Executive Rentals', description: 'Monthly rental agreement. Three outstanding invoices totalling N$8,700. Subject unresponsive.', evidence: ['Invoice x3', 'Lease agreement'] },
+];
+
+const SUBSCRIBERS_INITIAL = [
+  { id: 'B-001', name: 'MegaDrive Fleet', tier: 'enterprise', searches: 342, limit: null, staff: 4, joined: '2025-08-14', status: 'active' },
+  { id: 'B-002', name: 'AutoRent Namibia', tier: 'business', searches: 187, limit: 500, staff: 3, joined: '2025-10-01', status: 'active' },
+  { id: 'B-003', name: 'Windhoek Motor Hire', tier: 'business', searches: 489, limit: 500, staff: 2, joined: '2025-11-20', status: 'active' },
+  { id: 'B-004', name: 'Speedy Deliveries', tier: 'basic', searches: 34, limit: 50, staff: 1, joined: '2026-01-05', status: 'active' },
+  { id: 'B-005', name: 'Executive Rentals', tier: 'business', searches: 201, limit: 500, staff: 3, joined: '2026-02-18', status: 'active' },
+  { id: 'B-006', name: 'NamParts Workshop', tier: 'basic', searches: 12, limit: 50, staff: 1, joined: '2026-03-10', status: 'active' },
+];
+
+const CERTS_INITIAL = [
+  { id: 'CERT-2026-00112', name: 'Selma Iipumbu', nid: 'NID-920814-7743', issued: '2026-04-01', expires: '2026-06-30', status: 'valid' },
+  { id: 'CERT-2026-00089', name: 'Franz Eiseb', nid: 'NID-870309-3310', issued: '2026-03-15', expires: '2026-06-13', status: 'valid' },
+  { id: 'CERT-2026-00044', name: 'Tulonga Amukwelele', nid: 'NID-990128-5540', issued: '2026-01-10', expires: '2026-04-10', status: 'expired' },
+];
+
+const AUDIT_INITIAL = [
+  { id: 1, action: 'Record Approved', actor: 'Reviewer Bayo', target: 'R-001', time: '2026-05-10 14:22' },
+  { id: 2, action: 'Record Rejected', actor: 'Reviewer Bayo', target: 'Draft-008', time: '2026-05-09 09:15' },
+  { id: 3, action: 'Certificate Issued', actor: 'System', target: 'CERT-2026-00112', time: '2026-04-01 11:00' },
+  { id: 4, action: 'Search Performed', actor: 'MegaDrive Fleet', target: 'Petrus Hamutenya', time: '2026-04-01 10:45' },
+  { id: 5, action: 'Subscription Upgraded', actor: 'Admin Tangeni', target: 'AutoRent Namibia → Business', time: '2026-03-28 16:30' },
+  { id: 6, action: 'Identity Verified', actor: 'System', target: 'Helvi Nghifikwa (NID-000507-2299)', time: '2026-03-15 08:12' },
+];
+
+const STAFF_INITIAL = [
+  { name: 'Thomas Kaujeua', email: 'thomas@megadrive.na', role: 'Admin', last: 'Today' },
+  { name: 'Maria Katjire', email: 'maria@megadrive.na', role: 'Viewer', last: 'Yesterday' },
+  { name: 'Samuel Haikali', email: 'samuel@megadrive.na', role: 'Submitter', last: '3 days ago' },
+  { name: 'Bernadette Uusiku', email: 'bernadette@megadrive.na', role: 'Viewer', last: '1 week ago' },
+];
+
+// ─── HELPERS ───────────────────────────────────────────────────────────────
+
+function StateBadge({ state }) {
+  const map = { active: 'badge-active', resolved: 'badge-resolved', pending: 'badge-pending', disputed: 'badge-disputed', rejected: 'badge-rejected' };
+  const icons = { active: '⚠', resolved: '✓', pending: '◎', disputed: '↺', rejected: '✕' };
+  return <span className={`badge ${map[state] || 'badge-rejected'}`}>{icons[state]} {state.charAt(0).toUpperCase() + state.slice(1)}</span>;
+}
+
+function TierBadge({ tier }) {
+  const map = { basic: 'badge-basic', business: 'badge-business', enterprise: 'badge-enterprise' };
+  return <span className={`badge ${map[tier] || 'badge-basic'}`}>{tier.charAt(0).toUpperCase() + tier.slice(1)}</span>;
+}
+
+function Avatar({ name, color = '#3b6fff', size = 32 }) {
+  const initials = name.split(' ').map(n => n[0]).join('').slice(0,2).toUpperCase();
+  const bg = color + '18';
+  const border = color + '40';
+  return (
+    <div className="avatar" style={{ width: size, height: size, background: bg, color, border: `1px solid ${border}`, fontSize: size * 0.35 }}>
+      {initials}
+    </div>
+  );
+}
+
+// ─── TOAST SYSTEM ──────────────────────────────────────────────────────────
+
+function ToastContainer({ toasts }) {
+  return (
+    <div className="toast-container">
+      {toasts.map(t => (
+        <div key={t.id} className={`toast ${t.type || ''}`}>
+          <span>{t.type === 'success' ? '✓' : t.type === 'error' ? '✕' : 'ℹ'}</span>
+          {t.message}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function useToast() {
+  const [toasts, setToasts] = useState([]);
+  const show = (message, type = '') => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, message, type }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3000);
+  };
+  return { toasts, show };
+}
+
+// ─── CONFIRM DIALOG ────────────────────────────────────────────────────────
+
+function ConfirmDialog({ icon, title, message, confirmLabel, confirmClass, onConfirm, onCancel }) {
+  return (
+    <div className="modal-overlay" onClick={onCancel}>
+      <div className="confirm-dialog" onClick={e => e.stopPropagation()}>
+        <div className="confirm-icon">{icon}</div>
+        <div className="confirm-title">{title}</div>
+        <div className="confirm-msg">{message}</div>
+        <div className="confirm-btns">
+          <button className="btn btn-ghost" onClick={onCancel}>Cancel</button>
+          <button className={`btn ${confirmClass || 'btn-danger'}`} onClick={onConfirm}>{confirmLabel}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── DROP ZONE ─────────────────────────────────────────────────────────────
+
+function DropZone({ label = '📎 Click or drag to upload', hint = 'PDF, JPG, PNG — max 5 MB', onFiles }) {
+  const [dragging, setDragging] = useState(false);
+  const [files, setFiles] = useState([]);
+  const inputRef = useRef();
+  const handle = fs => {
+    const arr = Array.from(fs);
+    setFiles(f => [...f, ...arr.map(x => x.name)]);
+    if (onFiles) onFiles(arr);
+  };
+  return (
+    <div>
+      <div
+        className={`drop-zone${dragging ? ' dragging' : ''}`}
+        onClick={() => inputRef.current.click()}
+        onDragOver={e => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={e => { e.preventDefault(); setDragging(false); handle(e.dataTransfer.files); }}
+      >
+        <input ref={inputRef} type="file" multiple onChange={e => handle(e.target.files)} />
+        <div>{label}</div>
+        <div style={{ fontSize: 11, marginTop: 4, opacity: 0.7 }}>{hint}</div>
+      </div>
+      {files.length > 0 && (
+        <div style={{ marginTop: 8 }}>
+          {files.map((f, i) => (
+            <div key={i} className="evidence-item">
+              <span className="evidence-icon">📎</span>
+              <span style={{ flex: 1 }}>{f}</span>
+              <span style={{ color: 'var(--green)', fontSize: 12 }}>Ready</span>
+              <span style={{ cursor: 'pointer', color: 'var(--text3)', marginLeft: 8 }} onClick={() => setFiles(fs => fs.filter((_, j) => j !== i))}>✕</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── RECORD DETAIL MODAL ────────────────────────────────────────────────────
+
+function RecordModal({ record, onClose, canConfirmResolution, onConfirmResolution }) {
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div className="modal-header">
+          <div className="modal-title">Record Detail — {record.id}</div>
+          <div className="close-btn" onClick={onClose}>✕</div>
+        </div>
+        <div className="modal-body">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
+            <Avatar name={record.subject} size={44} />
+            <div>
+              <div style={{ fontSize: 17, fontWeight: 700, fontFamily: 'Space Grotesk' }}>{record.subject}</div>
+              <div style={{ fontSize: 13, color: 'var(--text2)', marginTop: 3 }}>{record.subjectId}</div>
+            </div>
+            <div style={{ marginLeft: 'auto' }}><StateBadge state={record.state} /></div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 18 }}>
+            {[
+              { label: 'Category', val: record.category },
+              { label: 'Date Filed', val: record.date },
+              { label: 'Contributor', val: record.contributor },
+              { label: 'Record ID', val: record.id },
+            ].map(f => (
+              <div key={f.label} style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 6, padding: 12 }}>
+                <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, color: 'var(--text3)', marginBottom: 4 }}>{f.label}</div>
+                <div style={{ fontSize: 13, fontWeight: 500 }}>{f.val}</div>
+              </div>
+            ))}
+          </div>
+          <div className="form-group">
+            <div className="form-label">Incident Description</div>
+            <div className="notice-box">{record.description}</div>
+          </div>
+          <div className="form-group">
+            <div className="form-label">Submitted Evidence</div>
+            {record.evidence.map((e, i) => (
+              <div key={i} className="evidence-item">
+                <span className="evidence-icon">📎</span>{e}
+                <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--accent)', cursor: 'pointer' }}>View</span>
+              </div>
+            ))}
+          </div>
+          {record.state === 'active' && <div className="alert alert-warning">⚠ This record is Active. The subject has been notified.</div>}
+          {record.state === 'resolved' && <div className="alert alert-success">✓ This matter was resolved. Resolution evidence is on file.</div>}
+        </div>
+        <div className="modal-footer">
+          <button className="btn btn-ghost" onClick={onClose}>Close</button>
+          {canConfirmResolution && record.state === 'active' && (
+            <button className="btn btn-success" onClick={onConfirmResolution}>Confirm Resolution</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── APP SHELL ──────────────────────────────────────────────────────────────
+
+function AppShell({ portal, onBack, children, nav, user, page, setPage, notifications = {}, topbarRight, topbarTitle }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const portalMeta = {
+    business: { label: 'Business Portal', accent: '#3b6fff', userColor: '#3b6fff' },
+    individual: { label: 'Individual Portal', accent: '#16a34a', userColor: '#16a34a' },
+    reviewer: { label: 'Reviewer Portal', accent: '#d97706', userColor: '#d97706' },
+    admin: { label: 'Admin Panel', accent: '#7c3aed', userColor: '#7c3aed' },
+  };
+  const meta = portalMeta[portal];
+
+  const handleNav = (id) => {
+    setPage(id);
+    setSidebarOpen(false);
+  };
+
+  return (
+    <div className="app">
+      {/* Overlay */}
+      <div className={`sidebar-overlay${sidebarOpen ? ' open' : ''}`} onClick={() => setSidebarOpen(false)} />
+
+      <div className={`sidebar${sidebarOpen ? ' open' : ''}`}>
+        <div className="sidebar-header">
+          <div>
+            <div className="wordmark" style={{ fontSize: 16 }}>Trust<span style={{ color: meta.accent }}>Net</span></div>
+            <div className="portal-label">{meta.label}</div>
+          </div>
+          <button className="btn btn-ghost btn-sm" onClick={onBack} title="Back to home" style={{ padding: '4px 8px' }}>⌂</button>
+        </div>
+
+        <nav className="sidebar-nav">
+          {nav.map((section, si) => (
+            <div key={si}>
+              {section.label && <div className="nav-section-label">{section.label}</div>}
+              {section.items.map(item => (
+                <div key={item.id} className={`nav-item ${page === item.id ? 'active' : ''}`} onClick={() => handleNav(item.id)}>
+                  <span className="nav-icon">{item.icon}</span>
+                  {item.label}
+                  {notifications[item.id] > 0 && <span className="nav-badge">{notifications[item.id]}</span>}
+                </div>
+              ))}
+            </div>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="user-pill">
+            <Avatar name={user.name} color={meta.userColor} />
+            <div className="user-info">
+              <div className="user-name">{user.name}</div>
+              <div className="user-role">{user.role}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="main-content">
+        <div className="topbar">
+          <div className="topbar-left">
+            <button className="hamburger" onClick={() => setSidebarOpen(o => !o)}>☰</button>
+            <div className="topbar-title">{topbarTitle || nav.flatMap(s=>s.items).find(i=>i.id===page)?.label || 'Dashboard'}</div>
+          </div>
+          <div className="topbar-right">{topbarRight}</div>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ─── LANDING PAGE ───────────────────────────────────────────────────────────
+
+function Landing({ onEnter }) {
+  const portals = [
+    { id: 'business', icon: '🏢', accent: '#3b6fff', title: 'Business Dashboard', desc: 'Search records, submit incidents, manage staff access and subscription.', badge: 'Subscriber', badgeBg: 'rgba(59,111,255,0.10)', badgeColor: '#3b6fff' },
+    { id: 'individual', icon: '👤', accent: '#16a34a', title: 'Individual Portal', desc: 'View your record, respond to reports, apply for a clearance certificate.', badge: 'Free', badgeBg: 'rgba(22,163,74,0.10)', badgeColor: '#16a34a' },
+    { id: 'reviewer', icon: '🔍', accent: '#d97706', title: 'Reviewer Portal', desc: 'Assess pending submissions, verify evidence, approve or reject records.', badge: 'Internal', badgeBg: 'rgba(217,119,6,0.10)', badgeColor: '#d97706' },
+    { id: 'admin', icon: '⚙', accent: '#7c3aed', title: 'Admin Panel', desc: 'Manage users, subscriptions, audit logs, and system configuration.', badge: 'Admin', badgeBg: 'rgba(124,58,237,0.10)', badgeColor: '#7c3aed' },
+  ];
+
+  return (
+    <div className="landing">
+      <nav className="landing-nav">
+        <div className="wordmark">Trust<span>Net</span></div>
+        <div className="landing-nav-links">
+          <button className="btn btn-ghost btn-sm" onClick={() => alert('Documentation coming soon.')}>Docs</button>
+          <button className="btn btn-primary btn-sm" onClick={() => onEnter('business')}>Open Platform</button>
+        </div>
+      </nav>
+      <div className="hero">
+        <div className="hero-eyebrow">🇳🇦 Namibia's Trust Infrastructure</div>
+        <h1>Information should <em>travel</em> with the person.</h1>
+        <p>TrustNet is a shared, verified reputation layer where incident records attach to a verified identity — searchable by any business before making a hiring, rental, or contracting decision.</p>
+        <div className="hero-cta">
+          <button className="btn btn-primary btn-lg" onClick={() => onEnter('business')}>Enter Platform</button>
+          <button className="btn btn-ghost btn-lg" onClick={() => onEnter('individual')}>Check My Record</button>
+        </div>
+      </div>
+      <div className="portals">
+        {portals.map(p => (
+          <div key={p.id} className="portal-card" style={{ '--card-accent': p.accent }} onClick={() => onEnter(p.id)}>
+            <div className="portal-icon" style={{ background: p.accent + '18' }}>{p.icon}</div>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <span className="badge" style={{ position: 'absolute', top: 14, right: 14, background: p.badgeBg, color: p.badgeColor, border: `1px solid ${p.accent}33` }}>{p.badge}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── BUSINESS PORTAL ────────────────────────────────────────────────────────
+
+function BusinessPortal({ onBack }) {
+  const [page, setPage] = useState('dashboard');
+  const [modal, setModal] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState(null);
+  const [submitStep, setSubmitStep] = useState(1);
+  const [submitData, setSubmitData] = useState({ category: '', subject: '', nid: '', description: '', incidentDate: '', amount: '' });
+  const [records, setRecords] = useState(RECORDS_INITIAL);
+  const [staff, setStaff] = useState(STAFF_INITIAL);
+  const [staffForm, setStaffForm] = useState({ name: '', email: '', role: 'Viewer — Can search and view records' });
+  const [subForm, setSubForm] = useState({});
+  const [activeSubTab, setActiveSubTab] = useState('All');
+  const { toasts, show: showToast } = useToast();
+  const [confirmDialog, setConfirmDialog] = useState(null);
+
+  const nav = [
+    { label: null, items: [{ id: 'dashboard', icon: '◈', label: 'Dashboard' }]},
+    { label: 'Records', items: [
+      { id: 'search', icon: '⊕', label: 'Search Records' },
+      { id: 'submissions', icon: '↑', label: 'My Submissions' },
+    ]},
+    { label: 'Account', items: [
+      { id: 'team', icon: '⊞', label: 'Team Access' },
+      { id: 'subscription', icon: '◎', label: 'Subscription' },
+    ]},
+  ];
+
+  const mySubmissions = records.filter(r => r.contributor === 'MegaDrive Fleet');
+
+  const doSearch = (q = searchQuery) => {
+    if (!q.trim()) return;
+    const query = q.toLowerCase();
+    const results = records.filter(r =>
+      r.subject.toLowerCase().includes(query) ||
+      r.subjectId.toLowerCase().includes(query) ||
+      r.category.toLowerCase().includes(query)
+    );
+    setSearchResults(results);
+    showToast(`Found ${results.length} result${results.length !== 1 ? 's' : ''}`, results.length > 0 ? '' : 'success');
+  };
+
+  const quickSearch = (q) => {
+    setSearchQuery(q);
+    const query = q.toLowerCase();
+    const results = records.filter(r =>
+      r.subject.toLowerCase().includes(query) ||
+      r.subjectId.toLowerCase().includes(query) ||
+      r.category.toLowerCase().includes(query)
+    );
+    setSearchResults(results);
+    setPage('search');
+  };
+
+  const submitReport = () => {
+    if (!submitData.subject || !submitData.nid) { showToast('Subject name and ID are required', 'error'); return; }
+    if (!submitData.category || !submitData.description) { showToast('Category and description are required', 'error'); return; }
+    const newId = `R-00${records.length + 1}`;
+    const refNum = `REF-2026-${Math.floor(Math.random()*9000+1000)}`;
+    const newRecord = {
+      id: newId, subject: submitData.subject, subjectId: submitData.nid,
+      category: submitData.category, state: 'pending',
+      date: submitData.incidentDate || new Date().toISOString().slice(0,10),
+      contributor: 'MegaDrive Fleet', description: submitData.description, evidence: []
+    };
+    setRecords(r => [...r, newRecord]);
+    setModal({ type: 'submitted', refNum });
+    setSubmitData({ category: '', subject: '', nid: '', description: '', incidentDate: '', amount: '' });
+    setSubmitStep(1);
+  };
+
+  const addStaff = () => {
+    if (!staffForm.name || !staffForm.email) { showToast('Name and email are required', 'error'); return; }
+    setStaff(s => [...s, { ...staffForm, role: staffForm.role.split(' — ')[0], last: 'Just now' }]);
+    setStaffForm({ name: '', email: '', role: 'Viewer — Can search and view records' });
+    setModal(null);
+    showToast('Staff member invited successfully', 'success');
+  };
+
+  const removeStaff = (email) => {
+    setStaff(s => s.filter(m => m.email !== email));
+    setConfirmDialog(null);
+    showToast('Staff member removed', '');
+  };
+
+  const confirmResolution = (record) => {
+    setRecords(rs => rs.map(r => r.id === record.id ? { ...r, state: 'resolved' } : r));
+    setModal(null);
+    showToast('Resolution confirmed — record marked as Resolved', 'success');
+  };
+
+  const subTabs = ['All', 'Active', 'Pending', 'Resolved', 'Disputed'];
+  const filteredRecords = activeSubTab === 'All' ? records :
+    records.filter(r => r.state === activeSubTab.toLowerCase());
+
+  const pages = {
+    dashboard: (
+      <div className="page">
+        <div className="section-header">
+          <div>
+            <div className="section-title">Good afternoon, MegaDrive Fleet</div>
+            <div className="section-sub">Enterprise Subscriber · Last login: Today at 09:14</div>
+          </div>
+          <button className="btn btn-primary" onClick={() => setPage('search')}>+ New Search</button>
+        </div>
+        <div className="stats-grid">
+          <div className="stat-card"><div className="stat-label">Searches This Month</div><div className="stat-value" style={{ color: 'var(--accent)' }}>342</div><div className="stat-sub">Unlimited · Enterprise</div></div>
+          <div className="stat-card"><div className="stat-label">Active Records Filed</div><div className="stat-value" style={{ color: 'var(--red)' }}>{records.filter(r=>r.state==='active'&&r.contributor==='MegaDrive Fleet').length}</div><div className="stat-sub">{records.filter(r=>r.state==='pending'&&r.contributor==='MegaDrive Fleet').length} pending review</div></div>
+          <div className="stat-card"><div className="stat-label">Resolved Cases</div><div className="stat-value" style={{ color: 'var(--green)' }}>{records.filter(r=>r.state==='resolved'&&r.contributor==='MegaDrive Fleet').length}</div><div className="stat-sub">This year</div></div>
+          <div className="stat-card"><div className="stat-label">Staff Accounts</div><div className="stat-value">{staff.length}</div><div className="stat-sub">of unlimited</div></div>
+        </div>
+        <div className="two-col">
+          <div className="card">
+            <div className="card-header"><div className="card-title">Recent Activity</div></div>
+            <div style={{ padding: '4px 0' }}>
+              {[
+                { action: 'Record R-001 approved', time: '10 May 2026', icon: '✓', color: 'var(--green)' },
+                { action: 'Searched: Jabulani Moyo', time: '09 May 2026', icon: '⊕', color: 'var(--accent)' },
+                { action: 'Searched: Petrus Hamutenya', time: '08 May 2026', icon: '⊕', color: 'var(--accent)' },
+                { action: `Staff accounts: ${staff.length} active`, time: 'Updated now', icon: '⊞', color: 'var(--amber)' },
+              ].map((a, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 20px', borderBottom: i < 3 ? '1px solid var(--border)' : 'none' }}>
+                  <div style={{ width: 28, height: 28, borderRadius: 6, background: a.color + '18', color: a.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>{a.icon}</div>
+                  <div style={{ flex: 1, fontSize: 13 }}>{a.action}</div>
+                  <div style={{ fontSize: 11, color: 'var(--text3)' }}>{a.time}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="card">
+            <div className="card-header"><div className="card-title">My Submissions</div><button className="btn btn-ghost btn-sm" onClick={() => setPage('submissions')}>View all</button></div>
+            <div>
+              {mySubmissions.slice(0,4).map(r => (
+                <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 20px', borderBottom: '1px solid var(--border)', cursor: 'pointer' }} onClick={() => setModal({ type: 'record', record: r })}>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: 13, fontWeight: 500 }}>{r.subject}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text3)', marginTop: 2 }}>{r.category} · {r.date}</div>
+                  </div>
+                  <StateBadge state={r.state} />
+                </div>
+              ))}
+              {mySubmissions.length === 0 && <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text3)', fontSize: 13 }}>No submissions yet</div>}
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+
+    search: (
+      <div className="page">
+        <div className="section-header">
+          <div>
+            <div className="section-title">Search Records</div>
+            <div className="section-sub">Search by full name, NID, passport, driver's licence, or business registration number</div>
+          </div>
+        </div>
+        <div className="card" style={{ marginBottom: 24 }}>
+          <div className="card-body">
+            <div className="alert alert-info">ℹ Every search is logged. Searches must be for legitimate verification purposes in accordance with TrustNet's terms of use.</div>
+            <div className="search-bar">
+              <input className="form-control" placeholder="Enter name, NID number, or business registration..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} onKeyDown={e => e.key === 'Enter' && doSearch()} />
+              <button className="btn btn-primary" onClick={() => doSearch()}>Search</button>
+            </div>
+            <div className="search-chips">
+              {['Petrus Hamutenya', 'Jabulani Moyo', 'Clever Mechanics', 'Payment Default'].map(s => (
+                <button key={s} className="btn btn-ghost btn-sm" onClick={() => quickSearch(s)}>{s}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+        {searchResults === null && (
+          <div className="empty-state">
+            <div className="empty-icon">⊕</div>
+            <div className="empty-title">Enter a search query above</div>
+            <div className="empty-sub">Results will show verified records, states, and categories</div>
+          </div>
+        )}
+        {searchResults !== null && searchResults.length === 0 && (
+          <div className="empty-state">
+            <div className="empty-icon">✓</div>
+            <div className="empty-title" style={{ color: 'var(--green)' }}>No records found</div>
+            <div className="empty-sub">No verified records match this query on TrustNet</div>
+          </div>
+        )}
+        {searchResults && searchResults.length > 0 && (
+          <div>
+            <div style={{ marginBottom: 16, fontSize: 13, color: 'var(--text2)' }}>{searchResults.length} result{searchResults.length > 1 ? 's' : ''} found</div>
+            {searchResults.map(r => (
+              <div key={r.id} className="search-result-card" onClick={() => setModal({ type: 'record', record: r })}>
+                <div className="src-header">
+                  <div className="src-avatar">{r.subject.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+                  <div style={{ flex: 1 }}>
+                    <div className="src-name">{r.subject}</div>
+                    <div className="src-id">{r.subjectId}</div>
+                  </div>
+                  <StateBadge state={r.state} />
+                </div>
+                <div className="src-records">
+                  <span className="tag">{r.category}</span>
+                  <span className="tag">📅 {r.date}</span>
+                  <span className="tag">Filed by: {r.contributor}</span>
+                </div>
+                <div style={{ marginTop: 10, fontSize: 13, color: 'var(--text2)', lineHeight: 1.5 }}>
+                  {r.description.slice(0, 120)}...
+                  <span style={{ color: 'var(--accent)', marginLeft: 4 }}>View full record →</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    ),
+
+    submissions: (
+      <div className="page">
+        <div className="section-header">
+          <div className="section-title">My Submissions</div>
+          <button className="btn btn-primary" onClick={() => { setSubmitStep(1); setModal({ type: 'submit' }); }}>+ Submit Incident</button>
+        </div>
+        <div className="tab-bar">
+          {subTabs.map(label => {
+            const count = label === 'All' ? records.length : records.filter(r=>r.state===label.toLowerCase()).length;
+            return (
+              <div key={label} className={`tab-item ${activeSubTab === label ? 'active' : ''}`} onClick={() => setActiveSubTab(label)}>
+                {label} <span className="tab-count">{count}</span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Category</th><th>Date Filed</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                {filteredRecords.map(r => (
+                  <tr key={r.id}>
+                    <td><div style={{ fontWeight: 500 }}>{r.subject}</div><div style={{ fontSize: 12, color: 'var(--text3)' }}>{r.subjectId}</div></td>
+                    <td><span className="tag">{r.category}</span></td>
+                    <td style={{ color: 'var(--text2)' }}>{r.date}</td>
+                    <td><StateBadge state={r.state} /></td>
+                    <td><button className="btn btn-ghost btn-sm" onClick={() => setModal({ type: 'record', record: r })}>View</button></td>
+                  </tr>
+                ))}
+                {filteredRecords.length === 0 && (
+                  <tr><td colSpan={5} style={{ textAlign: 'center', color: 'var(--text3)', padding: 32 }}>No records in this category</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+
+    team: (
+      <div className="page">
+        <div className="section-header">
+          <div className="section-title">Team Access</div>
+          <button className="btn btn-primary" onClick={() => setModal({ type: 'addStaff' })}>+ Add Staff Member</button>
+        </div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last Active</th><th>Actions</th></tr></thead>
+              <tbody>
+                {staff.map((s, i) => (
+                  <tr key={i}>
+                    <td><div className="inline-avatar"><Avatar name={s.name} size={28} /><span style={{ fontWeight: 500 }}>{s.name}</span></div></td>
+                    <td style={{ color: 'var(--text2)' }}>{s.email}</td>
+                    <td><span className="tag">{s.role}</span></td>
+                    <td style={{ color: 'var(--text3)' }}>{s.last}</td>
+                    <td>
+                      <button className="btn btn-ghost btn-sm" style={{ marginRight: 6 }} onClick={() => showToast('Edit functionality available in full version')}>Edit</button>
+                      {s.role !== 'Admin' && <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }} onClick={() => setConfirmDialog({ title: 'Remove Staff Member', message: `Remove ${s.name} from the account?`, onConfirm: () => removeStaff(s.email) })}>Remove</button>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+
+    subscription: (
+      <div className="page">
+        <div className="section-header"><div className="section-title">Subscription</div></div>
+        <div className="alert alert-success">✓ Your Enterprise subscription is active. Renewal on 1 September 2026.</div>
+        <div className="tier-cards">
+          {[
+            { name: 'Basic', price: 'N$490', features: ['50 searches/month', '1 staff account', 'Submit reports', 'Basic record view'], off: ['Full record detail', 'CSV export', 'API access', 'Priority SLA'] },
+            { name: 'Business', price: 'N$1,490', features: ['500 searches/month', '5 staff accounts', 'Submit reports', 'Full record detail', 'CSV export', 'Multi-branch'], off: ['API access', 'Priority SLA', 'Dedicated support'] },
+            { name: 'Enterprise', price: 'N$3,990', features: ['Unlimited searches', 'Unlimited staff', 'Submit reports', 'Full record detail', 'CSV export', 'API access', 'Priority SLA (4hr)', 'Dedicated support', 'Multi-branch'], off: [] },
+          ].map(t => (
+            <div key={t.name} className={`tier-card ${t.name === 'Enterprise' ? 'current' : ''}`}>
+              {t.name === 'Enterprise' && <span className="badge badge-business" style={{ position: 'absolute', top: 12, right: 12 }}>Current</span>}
+              <div className="tier-name">{t.name}</div>
+              <div className="tier-price">{t.price}<span>/mo</span></div>
+              <ul className="tier-features">
+                {t.features.map(f => <li key={f}>{f}</li>)}
+                {t.off.map(f => <li key={f} className="off">{f}</li>)}
+              </ul>
+              {t.name !== 'Enterprise' && <button className="btn btn-ghost btn-sm" style={{ marginTop: 16, width: '100%' }} onClick={() => showToast(`Downgrade request sent to billing`, '')}>Downgrade</button>}
+            </div>
+          ))}
+        </div>
+        <div className="card">
+          <div className="card-header"><div className="card-title">Usage This Month</div></div>
+          <div className="card-body">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px,1fr))', gap: 20 }}>
+              {[
+                { label: 'Searches', used: 342, total: '∞' },
+                { label: 'Staff Accounts', used: staff.length, total: '∞' },
+                { label: 'API Calls', used: 1240, total: '∞' },
+              ].map(u => (
+                <div key={u.label}>
+                  <div style={{ fontSize: 12, color: 'var(--text2)', marginBottom: 6 }}>{u.label}</div>
+                  <div style={{ fontSize: 20, fontWeight: 700, fontFamily: 'Space Grotesk' }}>{u.used} <span style={{ fontSize: 12, color: 'var(--text3)', fontWeight: 400 }}>/ {u.total}</span></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  };
+
+  return (
+    <AppShell portal="business" onBack={onBack} nav={nav} user={{ name: 'Thomas Kaujeua', role: 'MegaDrive Fleet · Admin' }} page={page} setPage={setPage}
+      notifications={{ submissions: records.filter(r=>r.state==='pending'&&r.contributor==='MegaDrive Fleet').length }}
+      topbarRight={<><TierBadge tier="enterprise" /><button className="btn btn-ghost btn-sm" onClick={() => { setSubmitStep(1); setModal({ type: 'submit' }); }}>+ File Report</button></>}
+    >
+      {pages[page]}
+
+      {modal?.type === 'record' && (
+        <RecordModal record={modal.record} onClose={() => setModal(null)}
+          canConfirmResolution={modal.record.contributor === 'MegaDrive Fleet'}
+          onConfirmResolution={() => confirmResolution(modal.record)}
+        />
+      )}
+
+      {modal?.type === 'submit' && (
+        <div className="modal-overlay" onClick={() => setModal(null)}>
+          <div className="modal" style={{ maxWidth: 600 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title">Submit Incident Report</div>
+              <div className="close-btn" onClick={() => setModal(null)}>✕</div>
+            </div>
+            <div className="modal-body">
+              <div className="step-indicator">
+                {[['Subject', 1], ['Incident', 2], ['Evidence', 3]].map(([label, n], i) => (
+                  <React.Fragment key={n}>
+                    <div className={`step ${submitStep === n ? 'active' : submitStep > n ? 'done' : ''}`}>
+                      <div className="step-num">{submitStep > n ? '✓' : n}</div>
+                      <div className="step-label">{label}</div>
+                    </div>
+                    {i < 2 && <div className="step-line" />}
+                  </React.Fragment>
+                ))}
+              </div>
+              {submitStep === 1 && (
+                <div>
+                  <div className="alert alert-warning">⚠ You must confirm the subject's identity before filing. TrustNet will verify all submissions.</div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label className="form-label">Subject Full Name *</label>
+                      <input className="form-control" placeholder="As on official ID" value={submitData.subject} onChange={e => setSubmitData({...submitData, subject: e.target.value})} />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">NID / Passport / Licence *</label>
+                      <input className="form-control" placeholder="NID-XXXXXX-XXXX" value={submitData.nid} onChange={e => setSubmitData({...submitData, nid: e.target.value})} />
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Subject Document Copy</label>
+                    <DropZone />
+                  </div>
+                </div>
+              )}
+              {submitStep === 2 && (
+                <div>
+                  <div className="form-group">
+                    <label className="form-label">Incident Category *</label>
+                    <select className="form-control" value={submitData.category} onChange={e => setSubmitData({...submitData, category: e.target.value})}>
+                      <option value="">Select category...</option>
+                      {['Property Damage', 'Payment Default', 'Fraud', 'Misconduct', 'Service Failure', 'Substandard Work'].map(c => <option key={c}>{c}</option>)}
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Incident Description *</label>
+                    <textarea className="form-control" rows={5} placeholder="Describe the incident factually. Include dates, amounts, and what you attempted to resolve it..." value={submitData.description} onChange={e => setSubmitData({...submitData, description: e.target.value})} />
+                    <div className="form-hint">Be factual and specific. Misleading submissions may result in account suspension.</div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label className="form-label">Incident Date</label>
+                      <input type="date" className="form-control" value={submitData.incidentDate} onChange={e => setSubmitData({...submitData, incidentDate: e.target.value})} />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">Amount Involved (N$)</label>
+                      <input className="form-control" placeholder="0.00" type="number" value={submitData.amount} onChange={e => setSubmitData({...submitData, amount: e.target.value})} />
+                    </div>
+                  </div>
+                </div>
+              )}
+              {submitStep === 3 && (
+                <div>
+                  <div className="alert alert-info">ℹ Upload all relevant evidence. Submissions with insufficient evidence will be rejected.</div>
+                  <DropZone label="📎 Drop evidence files here or click to browse" hint="Repair quotes, photos, contracts, WhatsApp exports — PDF/JPG/PNG/ZIP" />
+                  <hr className="divider" />
+                  <div className="notice-box">
+                    <strong>By submitting, you confirm:</strong> All information is accurate and submitted in good faith. Knowingly false reports constitute a terms violation and may result in account suspension and legal liability.
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => submitStep > 1 ? setSubmitStep(s => s - 1) : setModal(null)}>
+                {submitStep > 1 ? '← Back' : 'Cancel'}
+              </button>
+              {submitStep < 3
+                ? <button className="btn btn-primary" onClick={() => {
+                    if (submitStep === 1 && (!submitData.subject || !submitData.nid)) { showToast('Please fill in subject name and ID', 'error'); return; }
+                    if (submitStep === 2 && (!submitData.category || !submitData.description)) { showToast('Please fill in category and description', 'error'); return; }
+                    setSubmitStep(s => s + 1);
+                  }}>Continue →</button>
+                : <button className="btn btn-danger" onClick={submitReport}>Submit Report</button>
+              }
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modal?.type === 'submitted' && (
+        <div className="modal-overlay" onClick={() => setModal(null)}>
+          <div className="modal" style={{ maxWidth: 420 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-body" style={{ textAlign: 'center', padding: 40 }}>
+              <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
+              <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Report Submitted</div>
+              <div style={{ color: 'var(--text2)', fontSize: 13, lineHeight: 1.6, marginBottom: 24 }}>Your submission has been received. The subject will be notified within 24 hours and given 7 business days to respond. A TrustNet reviewer will assess the submission within 10 business days.</div>
+              <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 6, padding: 12, marginBottom: 20, fontFamily: 'Space Grotesk', fontSize: 13 }}>
+                Reference: <strong style={{ color: 'var(--accent)' }}>{modal.refNum}</strong>
+              </div>
+              <button className="btn btn-primary" onClick={() => { setModal(null); setPage('submissions'); }}>View Submissions</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modal?.type === 'addStaff' && (
+        <div className="modal-overlay" onClick={() => setModal(null)}>
+          <div className="modal" style={{ maxWidth: 440 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-header"><div className="modal-title">Add Staff Member</div><div className="close-btn" onClick={() => setModal(null)}>✕</div></div>
+            <div className="modal-body">
+              <div className="form-group"><label className="form-label">Full Name</label><input className="form-control" placeholder="Staff member name" value={staffForm.name} onChange={e => setStaffForm({...staffForm, name: e.target.value})} /></div>
+              <div className="form-group"><label className="form-label">Email Address</label><input className="form-control" type="email" placeholder="name@company.na" value={staffForm.email} onChange={e => setStaffForm({...staffForm, email: e.target.value})} /></div>
+              <div className="form-group">
+                <label className="form-label">Role</label>
+                <select className="form-control" value={staffForm.role} onChange={e => setStaffForm({...staffForm, role: e.target.value})}>
+                  <option>Viewer — Can search and view records</option>
+                  <option>Submitter — Can search and submit reports</option>
+                  <option>Admin — Full account access</option>
+                </select>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => setModal(null)}>Cancel</button>
+              <button className="btn btn-primary" onClick={addStaff}>Send Invite</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirmDialog && (
+        <ConfirmDialog
+          icon="⚠️" title={confirmDialog.title}
+          message={confirmDialog.message}
+          confirmLabel="Remove" confirmClass="btn-danger"
+          onConfirm={confirmDialog.onConfirm}
+          onCancel={() => setConfirmDialog(null)}
+        />
+      )}
+
+      <ToastContainer toasts={toasts} />
+    </AppShell>
+  );
+}
+
+// ─── INDIVIDUAL PORTAL ──────────────────────────────────────────────────────
+
+function IndividualPortal({ onBack }) {
+  const [page, setPage] = useState('myrecord');
+  const [modal, setModal] = useState(null);
+  const [responseText, setResponseText] = useState('');
+  const [resolutionText, setResolutionText] = useState('');
+  const [myRecord, setMyRecord] = useState(RECORDS_INITIAL[0]);
+  const [responseSubmitted, setResponseSubmitted] = useState(false);
+  const [resolutionSubmitted, setResolutionSubmitted] = useState(false);
+  const { toasts, show: showToast } = useToast();
+
+  const nav = [
+    { label: null, items: [
+      { id: 'myrecord', icon: '◈', label: 'My Record' },
+      { id: 'certificate', icon: '🏅', label: 'Clearance Certificate' },
+      { id: 'respond', icon: '↩', label: 'Respond to Report' },
+      { id: 'resolution', icon: '✓', label: 'Apply for Resolution' },
+    ]},
+    { label: 'Account', items: [{ id: 'identity', icon: '🪪', label: 'My Identity' }]},
+  ];
+
+  const submitResponse = () => {
+    if (!responseText.trim()) { showToast('Please write your response before submitting', 'error'); return; }
+    setResponseSubmitted(true);
+    showToast('Response submitted successfully', 'success');
+  };
+
+  const submitResolution = () => {
+    if (!resolutionText.trim()) { showToast('Please describe how the matter was resolved', 'error'); return; }
+    setResolutionSubmitted(true);
+    showToast('Resolution application submitted — contributor has 5 days to confirm', 'success');
+  };
+
+  const pages = {
+    myrecord: (
+      <div className="page">
+        <div className="section-header">
+          <div>
+            <div className="section-title">My Record</div>
+            <div className="section-sub">All records associated with your verified identity.</div>
+          </div>
+        </div>
+        <div className="alert alert-warning">⚠ You have 1 Active record on TrustNet. This is visible to any verified business searching your name or ID.</div>
+        <div className="record-card" style={{ '--record-color': 'var(--red)' }}>
+          <div className="record-header">
+            <div>
+              <div className="record-title">{myRecord.category}</div>
+              <div className="record-meta">Filed by {myRecord.contributor} · {myRecord.date} · {myRecord.id}</div>
+            </div>
+            <StateBadge state={myRecord.state} />
+          </div>
+          <div className="record-detail">{myRecord.description}</div>
+          <div style={{ marginTop: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button className="btn btn-ghost btn-sm" onClick={() => setPage('respond')}>Submit My Response</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => setPage('resolution')}>Apply for Resolution</button>
+          </div>
+        </div>
+        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: 20, marginTop: 20 }}>
+          <div style={{ fontFamily: 'Space Grotesk', fontSize: 14, fontWeight: 600, marginBottom: 10 }}>What this means</div>
+          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {[
+              { icon: '⚠', text: 'Businesses searching your name will see this Active record before deciding to hire, rent to, or contract you.' },
+              { icon: '↩', text: 'You have the right to submit your account of events. Your response will be attached to the record and visible to searchers.' },
+              { icon: '✓', text: 'If the issue has been resolved, submit proof of resolution. The contributor has 5 business days to confirm.' },
+              { icon: '🏅', text: 'You cannot apply for a clearance certificate while an Active record is on file.' },
+            ].map((i, idx) => (
+              <li key={idx} style={{ display: 'flex', gap: 12, fontSize: 13, color: 'var(--text2)' }}>
+                <span style={{ fontSize: 15, flexShrink: 0 }}>{i.icon}</span>
+                {i.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ),
+
+    certificate: (
+      <div className="page">
+        <div className="section-header">
+          <div className="section-title">Clearance Certificate</div>
+          <div className="section-sub">A TrustNet certificate confirms you have no Active records as of the issue date. Valid for 90 days.</div>
+        </div>
+        <div className="alert alert-danger">🚫 You are not currently eligible for a certificate. Resolve your Active record first.</div>
+        <div className="two-col">
+          <div>
+            <div className="card" style={{ marginBottom: 16 }}>
+              <div className="card-header"><div className="card-title">Certificate Requirements</div></div>
+              <div className="card-body">
+                {[
+                  { check: true, label: 'Identity verified (NID confirmed)' },
+                  { check: false, label: 'No Active records on file' },
+                  { check: true, label: 'Payment of certificate fee (N$120)' },
+                ].map((r, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 0', borderBottom: i < 2 ? '1px solid var(--border)' : 'none' }}>
+                    <div style={{ width: 20, height: 20, borderRadius: 4, background: r.check ? 'var(--green-dim)' : 'var(--red-dim)', border: `1px solid ${r.check ? 'rgba(22,163,74,0.3)' : 'rgba(220,38,38,0.3)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, color: r.check ? 'var(--green)' : 'var(--red)', flexShrink: 0 }}>{r.check ? '✓' : '✕'}</div>
+                    <span style={{ fontSize: 13, color: r.check ? 'var(--text)' : 'var(--text2)' }}>{r.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <button className="btn btn-primary" style={{ width: '100%', opacity: 0.45 }} disabled>Apply for Certificate — N$120</button>
+          </div>
+          <div>
+            <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: 0.5, fontWeight: 600 }}>Sample Certificate</div>
+            <div className="cert-card" style={{ opacity: 0.5 }}>
+              <div className="cert-header">
+                <div className="cert-seal">🛡</div>
+                <div>
+                  <div className="cert-title">TrustNet Clearance Certificate</div>
+                  <div style={{ fontSize: 11, color: 'var(--text3)', marginTop: 2 }}>No Active Records on File</div>
+                </div>
+              </div>
+              <div className="cert-name">Petrus Hamutenya</div>
+              <div style={{ fontSize: 13, color: 'var(--text2)', marginTop: 4 }}>NID-890412-0034</div>
+              <div className="cert-grid">
+                {[['Issue Date', '01 Apr 2026'], ['Expiry Date', '30 Jun 2026'], ['Status', 'Valid'], ['Certificate ID', 'CERT-2026-00112']].map(([l,v]) => (
+                  <div key={l}><div className="cert-field-label">{l}</div><div className="cert-field-value">{v}</div></div>
+                ))}
+              </div>
+              <div className="cert-id">Verify at trustnet.na/verify/CERT-2026-00112</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+
+    respond: (
+      <div className="page">
+        <div className="section-header">
+          <div>
+            <div className="section-title">Submit Your Response</div>
+            <div className="section-sub">Your response will be reviewed and attached to the record — visible to anyone who views it.</div>
+          </div>
+        </div>
+        {responseSubmitted ? (
+          <div className="card">
+            <div className="card-body" style={{ textAlign: 'center', padding: 48 }}>
+              <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
+              <div style={{ fontFamily: 'Space Grotesk', fontSize: 16, fontWeight: 700, marginBottom: 8 }}>Response Submitted</div>
+              <div style={{ color: 'var(--text2)', fontSize: 13, lineHeight: 1.6, marginBottom: 20 }}>Your response has been received and will be reviewed. It will be attached to the record within 2 business days.</div>
+              <button className="btn btn-ghost" onClick={() => setPage('myrecord')}>Back to My Record</button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="record-card" style={{ '--record-color': 'var(--red)', marginBottom: 24 }}>
+              <div className="record-header">
+                <div>
+                  <div className="record-title">Responding to: {myRecord.category} — {myRecord.id}</div>
+                  <div className="record-meta">Filed by {myRecord.contributor} on {myRecord.date}</div>
+                </div>
+              </div>
+              <div className="record-detail">{myRecord.description}</div>
+            </div>
+            <div className="card">
+              <div className="card-body">
+                <div className="form-group">
+                  <label className="form-label">Your Response *</label>
+                  <textarea className="form-control" rows={6} placeholder="Provide your account of events. Be clear and factual. This will be permanently attached to the record and visible to anyone who searches your name..." value={responseText} onChange={e => setResponseText(e.target.value)} />
+                  <div className="form-hint">Your response cannot be edited once submitted. Take care to be accurate. {responseText.length}/2000 characters.</div>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Supporting Documents (optional)</label>
+                  <DropZone label="📎 Upload evidence supporting your account" />
+                </div>
+                <div className="notice-box">
+                  <strong>Note:</strong> You have 7 business days from the filing date to submit your response. After this window, the reviewer will proceed without your input.
+                </div>
+                <button className="btn btn-primary" onClick={submitResponse}>Submit Response</button>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    ),
+
+    resolution: (
+      <div className="page">
+        <div className="section-header">
+          <div className="section-title">Apply for Resolution</div>
+          <div className="section-sub">If the underlying issue has been addressed, submit proof and request the record be marked Resolved.</div>
+        </div>
+        {resolutionSubmitted ? (
+          <div className="card">
+            <div className="card-body" style={{ textAlign: 'center', padding: 48 }}>
+              <div style={{ fontSize: 48, marginBottom: 16 }}>📋</div>
+              <div style={{ fontFamily: 'Space Grotesk', fontSize: 16, fontWeight: 700, marginBottom: 8 }}>Application Submitted</div>
+              <div style={{ color: 'var(--text2)', fontSize: 13, lineHeight: 1.6, marginBottom: 20 }}>{myRecord.contributor} has been notified and has 5 business days to confirm the resolution. You'll be notified once the record is updated.</div>
+              <button className="btn btn-ghost" onClick={() => setPage('myrecord')}>Back to My Record</button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="notice-box" style={{ marginBottom: 20 }}>
+              <strong>How resolution works:</strong> You submit proof the issue is settled. The contributor ({myRecord.contributor}) is notified and has 5 business days to confirm or contest.
+            </div>
+            <div className="card">
+              <div className="card-body">
+                <div className="form-group">
+                  <label className="form-label">Record</label>
+                  <div className="notice-box">{myRecord.id} — {myRecord.category} — {myRecord.contributor}</div>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">How was this resolved? *</label>
+                  <textarea className="form-control" rows={4} placeholder="Describe how the matter was settled. e.g. 'Payment of N$4,800 made to contributor on 15 May 2026 via bank transfer. Reference: TXN-20260515.'" value={resolutionText} onChange={e => setResolutionText(e.target.value)} />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Proof of Resolution *</label>
+                  <DropZone label="📎 Upload proof (payment confirmation, signed settlement, etc.)" />
+                </div>
+                <div className="alert alert-info">ℹ Resolved records remain visible on the platform. The status changes to "Resolved" and your proof of resolution is attached.</div>
+                <button className="btn btn-primary" onClick={submitResolution}>Submit Resolution Application</button>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    ),
+
+    identity: (
+      <div className="page">
+        <div className="section-header"><div className="section-title">My Identity</div></div>
+        <div className="card" style={{ maxWidth: 480 }}>
+          <div className="card-header"><div className="card-title">Verified Identity</div><span className="badge badge-verified">✓ Verified</span></div>
+          <div className="card-body">
+            {[
+              { label: 'Full Name', val: 'Petrus Hamutenya' },
+              { label: 'NID Number', val: 'NID-890412-0034' },
+              { label: 'Date of Birth', val: '12 April 1989' },
+              { label: 'Identity Verified', val: '14 August 2025' },
+              { label: 'Document Type', val: 'Namibian National ID (NID)' },
+            ].map(f => (
+              <div key={f.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
+                <span style={{ color: 'var(--text2)' }}>{f.label}</span>
+                <span style={{ fontWeight: 500 }}>{f.val}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ),
+  };
+
+  return (
+    <AppShell portal="individual" onBack={onBack} nav={nav} user={{ name: 'Petrus Hamutenya', role: 'Individual Account' }} page={page} setPage={setPage}
+      notifications={{ respond: responseSubmitted ? 0 : 1 }}
+      topbarRight={<span className="badge badge-active">⚠ 1 Active Record</span>}
+    >
+      {pages[page]}
+      <ToastContainer toasts={toasts} />
+    </AppShell>
+  );
+}
+
+// ─── REVIEWER PORTAL ────────────────────────────────────────────────────────
+
+function ReviewerPortal({ onBack }) {
+  const [page, setPage] = useState('queue');
+  const [modal, setModal] = useState(null);
+  const [activeTab, setActiveTab] = useState('pending');
+  const [records, setRecords] = useState(RECORDS_INITIAL);
+  const [reviewerNotes, setReviewerNotes] = useState('');
+  const [checklist, setChecklist] = useState({});
+  const { toasts, show: showToast } = useToast();
+
+  const nav = [
+    { label: null, items: [{ id: 'queue', icon: '◈', label: 'Review Queue' }]},
+    { label: 'Work', items: [
+      { id: 'active', icon: '⚠', label: 'Active Records' },
+      { id: 'resolved', icon: '✓', label: 'Resolved' },
+      { id: 'escalated', icon: '↑', label: 'Escalated' },
+    ]},
+  ];
+
+  const pending = records.filter(r => r.state === 'pending');
+  const disputed = records.filter(r => r.state === 'disputed');
+
+  const makeDecision = (decision) => {
+    const r = modal.record;
+    let newState;
+    let msg;
+    if (decision === 'approve') { newState = 'active'; msg = 'Record approved and published'; }
+    else if (decision === 'reject') { newState = 'rejected'; msg = 'Record rejected'; }
+    else if (decision === 'request') { msg = 'More information requested from contributor'; newState = r.state; }
+    else { newState = 'disputed'; msg = 'Case escalated to senior reviewer'; }
+
+    if (newState !== r.state) {
+      setRecords(rs => rs.map(x => x.id === r.id ? { ...x, state: newState } : x));
+    }
+    setModal(null);
+    showToast(msg, decision === 'approve' ? 'success' : '');
+  };
+
+  const checklistItems = ['Subject identity verified', 'Contributor identity verified', 'Evidence supports claim', 'Description is factual', 'No apparent bad faith'];
+  const allChecked = modal ? checklistItems.every((_, i) => checklist[`${modal.record?.id}-${i}`]) : false;
+
+  const ReviewCase = ({ record }) => (
+    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: 18, marginBottom: 12, cursor: 'pointer' }}
+      onClick={() => { setModal({ type: 'review', record }); setChecklist({}); setReviewerNotes(''); }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 10, gap: 12 }}>
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 14, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            {record.subject}
+            <span className="tag">{record.id}</span>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 3 }}>Filed by {record.contributor} · {record.date}</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+          <StateBadge state={record.state} />
+          <span className="tag">{record.category}</span>
+        </div>
+      </div>
+      <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.5 }}>{record.description.slice(0, 100)}...</div>
+      <div style={{ marginTop: 12, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        {record.evidence.map((e, i) => <span key={i} className="tag">📎 {e.split(' ')[0]}</span>)}
+      </div>
+    </div>
+  );
+
+  const pages = {
+    queue: (
+      <div className="page">
+        <div className="section-header">
+          <div>
+            <div className="section-title">Review Queue</div>
+            <div className="section-sub">Submissions awaiting assessment. SLA: 10 business days from submission.</div>
+          </div>
+        </div>
+        <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px,1fr))' }}>
+          {[
+            { label: 'Pending Review', val: pending.length, color: 'var(--amber)' },
+            { label: 'Disputed', val: disputed.length, color: '#7c3aed' },
+            { label: 'Reviewed Today', val: 3, color: 'var(--green)' },
+            { label: 'Avg. Review Time', val: '2.4d', color: 'var(--accent)' },
+          ].map(s => (
+            <div key={s.label} className="stat-card">
+              <div className="stat-label">{s.label}</div>
+              <div className="stat-value" style={{ color: s.color }}>{s.val}</div>
+            </div>
+          ))}
+        </div>
+        <div className="tab-bar">
+          {[['Pending', pending.length], ['Disputed', disputed.length], ['All Active', records.filter(r=>r.state==='active').length]].map(([label, count]) => {
+            const id = label.toLowerCase().replace(' ', '');
+            return <div key={label} className={`tab-item ${activeTab === id ? 'active' : ''}`} onClick={() => setActiveTab(id)}>{label} <span className="tab-count">{count}</span></div>;
+          })}
+        </div>
+        {activeTab === 'pending' && (pending.length > 0 ? pending.map(r => <ReviewCase key={r.id} record={r} />) : <div className="empty-state"><div className="empty-icon">✓</div><div className="empty-title">No pending submissions</div></div>)}
+        {activeTab === 'disputed' && (disputed.length > 0 ? disputed.map(r => <ReviewCase key={r.id} record={r} />) : <div className="empty-state"><div className="empty-icon">✓</div><div className="empty-title">No disputed cases</div></div>)}
+        {activeTab === 'allactive' && records.filter(r=>r.state==='active').map(r => <ReviewCase key={r.id} record={r} />)}
+      </div>
+    ),
+    active: (
+      <div className="page">
+        <div className="section-title" style={{ marginBottom: 20 }}>Active Records</div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Category</th><th>Filed By</th><th>Date</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                {records.filter(r => r.state === 'active').map(r => (
+                  <tr key={r.id}>
+                    <td><div style={{ fontWeight: 500 }}>{r.subject}</div><div style={{ fontSize: 12, color: 'var(--text3)' }}>{r.subjectId}</div></td>
+                    <td><span className="tag">{r.category}</span></td>
+                    <td style={{ color: 'var(--text2)' }}>{r.contributor}</td>
+                    <td style={{ color: 'var(--text2)' }}>{r.date}</td>
+                    <td><StateBadge state={r.state} /></td>
+                    <td><button className="btn btn-ghost btn-sm" onClick={() => { setModal({ type: 'review', record: r }); setChecklist({}); }}>Review</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+    resolved: (
+      <div className="page">
+        <div className="section-title" style={{ marginBottom: 20 }}>Resolved Records</div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Category</th><th>Filed By</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                {records.filter(r => r.state === 'resolved').map(r => (
+                  <tr key={r.id}>
+                    <td><div style={{ fontWeight: 500 }}>{r.subject}</div></td>
+                    <td><span className="tag">{r.category}</span></td>
+                    <td style={{ color: 'var(--text2)' }}>{r.contributor}</td>
+                    <td style={{ color: 'var(--text2)' }}>{r.date}</td>
+                    <td><StateBadge state={r.state} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+    escalated: (
+      <div className="page">
+        <div className="empty-state">
+          <div className="empty-icon">↑</div>
+          <div className="empty-title">No Escalated Cases</div>
+          <div className="empty-sub">Escalated disputes will appear here for senior review.</div>
+        </div>
+      </div>
+    ),
+  };
+
+  return (
+    <AppShell portal="reviewer" onBack={onBack} nav={nav} user={{ name: 'Bayo Adeyemi', role: 'Reviewer · TrustNet Staff' }} page={page} setPage={setPage}
+      notifications={{ queue: pending.length }}
+      topbarRight={<span style={{ fontSize: 12, color: 'var(--text2)' }}>SLA: 10 business days</span>}
+      topbarTitle="Reviewer Portal"
+    >
+      {pages[page]}
+
+      {modal?.type === 'review' && (
+        <div className="modal-overlay" onClick={() => setModal(null)}>
+          <div className="modal" style={{ maxWidth: 680 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title">Review Submission — {modal.record.id}</div>
+              <div className="close-btn" onClick={() => setModal(null)}>✕</div>
+            </div>
+            <div className="modal-body">
+              <div className="review-panel">
+                <div>
+                  <div className="form-label" style={{ marginBottom: 12 }}>Subject</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
+                    <Avatar name={modal.record.subject} size={40} />
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: 15 }}>{modal.record.subject}</div>
+                      <div style={{ fontSize: 12, color: 'var(--text2)', marginTop: 2 }}>{modal.record.subjectId}</div>
+                      <span className="badge badge-verified" style={{ marginTop: 4 }}>✓ Identity Verified</span>
+                    </div>
+                  </div>
+                  <div className="form-label" style={{ marginBottom: 8 }}>Incident Details</div>
+                  <div className="notice-box" style={{ marginBottom: 12 }}>
+                    <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, color: 'var(--text3)', marginBottom: 4 }}>Category</div>
+                    <div style={{ fontWeight: 500, marginBottom: 10 }}>{modal.record.category}</div>
+                    <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5, color: 'var(--text3)', marginBottom: 4 }}>Description</div>
+                    <div style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.6 }}>{modal.record.description}</div>
+                  </div>
+                  <div className="form-label" style={{ marginBottom: 8 }}>Evidence Submitted</div>
+                  {modal.record.evidence.map((e, i) => (
+                    <div key={i} className="evidence-item">
+                      <span className="evidence-icon">📎</span>{e}
+                      <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--accent)', cursor: 'pointer' }}>Review</span>
+                    </div>
+                  ))}
+                  <div className="form-label" style={{ marginTop: 16, marginBottom: 8 }}>Subject Response</div>
+                  <div className="notice-box" style={{ color: 'var(--text3)', fontStyle: 'italic' }}>No response received within the 7-day window.</div>
+                  <div className="form-group" style={{ marginTop: 16 }}>
+                    <label className="form-label">Reviewer Notes</label>
+                    <textarea className="form-control" rows={3} placeholder="Internal notes for this review decision..." value={reviewerNotes} onChange={e => setReviewerNotes(e.target.value)} />
+                  </div>
+                </div>
+                <div className="review-actions">
+                  <div className="action-card">
+                    <div className="action-card-title">Decision</div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      <button className="btn btn-success" onClick={() => makeDecision('approve')}>✓ Approve — Publish Record</button>
+                      <button className="btn btn-danger" onClick={() => makeDecision('reject')}>✕ Reject Submission</button>
+                      <button className="btn btn-ghost" onClick={() => makeDecision('request')}>⊕ Request More Info</button>
+                      <button className="btn btn-ghost" style={{ borderColor: '#7c3aed', color: '#7c3aed' }} onClick={() => makeDecision('escalate')}>↑ Escalate to Senior</button>
+                    </div>
+                  </div>
+                  <div className="action-card">
+                    <div className="action-card-title">Checklist</div>
+                    {checklistItems.map((item, i) => (
+                      <label key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '7px 0', fontSize: 12, cursor: 'pointer', borderBottom: i < checklistItems.length - 1 ? '1px solid var(--border)' : 'none' }}>
+                        <input type="checkbox" style={{ accentColor: 'var(--accent)' }} checked={!!checklist[`${modal.record.id}-${i}`]} onChange={e => setChecklist(c => ({ ...c, [`${modal.record.id}-${i}`]: e.target.checked }))} />
+                        {item}
+                      </label>
+                    ))}
+                  </div>
+                  <div className="action-card">
+                    <div className="action-card-title">Timeline</div>
+                    <ul className="timeline">
+                      {[
+                        { icon: '↑', label: 'Submitted', sub: modal.record.date, color: 'var(--text2)' },
+                        { icon: '✉', label: 'Subject Notified', sub: modal.record.date + ' +1d', color: 'var(--accent)' },
+                        { icon: '◎', label: 'Awaiting Decision', sub: 'Today', color: 'var(--amber)' },
+                      ].map((t, i) => (
+                        <li key={i} className="timeline-item">
+                          <div className="timeline-dot" style={{ borderColor: t.color, color: t.color }}>{t.icon}</div>
+                          <div className="timeline-content">
+                            <div className="timeline-title">{t.label}</div>
+                            <div className="timeline-sub">{t.sub}</div>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      <ToastContainer toasts={toasts} />
+    </AppShell>
+  );
+}
+
+// ─── ADMIN PORTAL ────────────────────────────────────────────────────────────
+
+function AdminPortal({ onBack }) {
+  const [page, setPage] = useState('overview');
+  const [modal, setModal] = useState(null);
+  const [records] = useState(RECORDS_INITIAL);
+  const [subscribers, setSubscribers] = useState(SUBSCRIBERS_INITIAL);
+  const [certs] = useState(CERTS_INITIAL);
+  const [audit, setAudit] = useState(AUDIT_INITIAL);
+  const [subForm, setSubForm] = useState({ name: '', reg: '', email: '', tier: 'Basic' });
+  const [editSubForm, setEditSubForm] = useState({});
+  const [configValues, setConfigValues] = useState({ responseWindow: '7', reviewSLA: '10', resolutionWindow: '5', certValidity: '90', rejectionThreshold: '3' });
+  const [pricing, setPricing] = useState({ basic: '490', business: '1490', enterprise: '3990', cert: '120' });
+  const [features, setFeatures] = useState({ publicVerify: true, sms: true, ocr: false, afrikaans: false, api: true });
+  const { toasts, show: showToast } = useToast();
+
+  const nav = [
+    { label: null, items: [{ id: 'overview', icon: '◈', label: 'Overview' }]},
+    { label: 'Management', items: [
+      { id: 'subscribers', icon: '🏢', label: 'Subscribers' },
+      { id: 'records', icon: '⊞', label: 'All Records' },
+      { id: 'certificates', icon: '🏅', label: 'Certificates' },
+      { id: 'users', icon: '⊕', label: 'Platform Users' },
+    ]},
+    { label: 'System', items: [
+      { id: 'audit', icon: '📋', label: 'Audit Log' },
+      { id: 'config', icon: '⚙', label: 'Configuration' },
+    ]},
+  ];
+
+  const addSubscriber = () => {
+    if (!subForm.name || !subForm.email) { showToast('Name and email are required', 'error'); return; }
+    const newSub = {
+      id: `B-00${subscribers.length + 1}`,
+      name: subForm.name, tier: subForm.tier.toLowerCase(),
+      searches: 0, limit: subForm.tier === 'Basic' ? 50 : subForm.tier === 'Business' ? 500 : null,
+      staff: 1, joined: new Date().toISOString().slice(0,10), status: 'active',
+    };
+    setSubscribers(s => [...s, newSub]);
+    setAudit(a => [{ id: a.length + 1, action: 'Subscriber Created', actor: 'Admin Tangeni', target: subForm.name, time: new Date().toISOString().slice(0,16).replace('T',' ') }, ...a]);
+    setSubForm({ name: '', reg: '', email: '', tier: 'Basic' });
+    setModal(null);
+    showToast('Subscriber account created', 'success');
+  };
+
+  const saveSubChanges = () => {
+    setSubscribers(ss => ss.map(s => s.id === modal.sub.id ? { ...s, tier: editSubForm.tier || s.tier, status: editSubForm.status || s.status } : s));
+    setModal(null);
+    showToast('Changes saved', 'success');
+  };
+
+  const saveConfig = () => {
+    showToast('Configuration saved successfully', 'success');
+  };
+
+  const pages = {
+    overview: (
+      <div className="page">
+        <div className="section-header">
+          <div>
+            <div className="section-title">Platform Overview</div>
+            <div className="section-sub">TrustNet production environment · Last updated: Today 06:00</div>
+          </div>
+        </div>
+        <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(160px,1fr))' }}>
+          {[
+            { label: 'Active Subscribers', val: subscribers.length, color: 'var(--accent)', sub: '+2 this month' },
+            { label: 'Total Records', val: records.length, color: 'var(--text)', sub: `${records.filter(r=>r.state==='active').length} active` },
+            { label: 'Certificates Issued', val: certs.length, color: 'var(--green)', sub: `${certs.filter(c=>c.status==='valid').length} currently valid` },
+            { label: 'Pending Reviews', val: records.filter(r=>r.state==='pending').length, color: 'var(--amber)', sub: 'Needs attention' },
+          ].map(s => (
+            <div key={s.label} className="stat-card">
+              <div className="stat-label">{s.label}</div>
+              <div className="stat-value" style={{ color: s.color }}>{s.val}</div>
+              <div className="stat-sub">{s.sub}</div>
+            </div>
+          ))}
+        </div>
+        <div className="two-col">
+          <div className="card">
+            <div className="card-header"><div className="card-title">Subscriber Breakdown</div></div>
+            <div style={{ padding: '16px 20px' }}>
+              {[
+                { tier: 'Enterprise', count: subscribers.filter(s=>s.tier==='enterprise').length, color: '#7c3aed' },
+                { tier: 'Business', count: subscribers.filter(s=>s.tier==='business').length, color: 'var(--accent)' },
+                { tier: 'Basic', count: subscribers.filter(s=>s.tier==='basic').length, color: 'var(--text3)' },
+              ].map(t => (
+                <div key={t.tier} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                  <div style={{ width: 10, height: 10, borderRadius: 2, background: t.color, flexShrink: 0 }} />
+                  <div style={{ flex: 1, fontSize: 13 }}>{t.tier}</div>
+                  <div style={{ fontFamily: 'Space Grotesk', fontWeight: 600, color: t.color }}>{t.count}</div>
+                  <div className="progress-bar-wrap" style={{ width: 80, margin: 0 }}>
+                    <div className="progress-bar" style={{ width: `${(t.count/subscribers.length)*100}%`, background: t.color }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="card">
+            <div className="card-header"><div className="card-title">Record States</div></div>
+            <div style={{ padding: '16px 20px' }}>
+              {[
+                { state: 'Active', count: records.filter(r=>r.state==='active').length, color: 'var(--red)' },
+                { state: 'Pending', count: records.filter(r=>r.state==='pending').length, color: 'var(--amber)' },
+                { state: 'Disputed', count: records.filter(r=>r.state==='disputed').length, color: '#7c3aed' },
+                { state: 'Resolved', count: records.filter(r=>r.state==='resolved').length, color: 'var(--green)' },
+              ].map(s => (
+                <div key={s.state} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                  <div style={{ width: 10, height: 10, borderRadius: 2, background: s.color, flexShrink: 0 }} />
+                  <div style={{ flex: 1, fontSize: 13 }}>{s.state}</div>
+                  <div style={{ fontFamily: 'Space Grotesk', fontWeight: 600, color: s.color }}>{s.count}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+
+    subscribers: (
+      <div className="page">
+        <div className="section-header">
+          <div className="section-title">Subscribers</div>
+          <button className="btn btn-primary" onClick={() => setModal({ type: 'addSub' })}>+ Add Subscriber</button>
+        </div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Business</th><th>Tier</th><th>Searches</th><th>Staff</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                {subscribers.map(s => (
+                  <tr key={s.id}>
+                    <td><div style={{ fontWeight: 500 }}>{s.name}</div><div style={{ fontSize: 12, color: 'var(--text3)' }}>{s.id}</div></td>
+                    <td><TierBadge tier={s.tier} /></td>
+                    <td>
+                      <span style={{ fontWeight: 500 }}>{s.searches}</span>
+                      <span style={{ color: 'var(--text3)', fontSize: 12 }}>{s.limit ? ` / ${s.limit}` : ' / ∞'}</span>
+                      {s.limit && s.searches / s.limit > 0.85 && <span style={{ fontSize: 11, color: 'var(--amber)', marginLeft: 6 }}>⚠ Near limit</span>}
+                    </td>
+                    <td style={{ color: 'var(--text2)' }}>{s.staff}</td>
+                    <td style={{ color: 'var(--text2)' }}>{s.joined}</td>
+                    <td><span className="badge badge-verified">Active</span></td>
+                    <td><button className="btn btn-ghost btn-sm" onClick={() => { setModal({ type: 'editSub', sub: s }); setEditSubForm({ tier: s.tier, status: s.status }); }}>Manage</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+
+    records: (
+      <div className="page">
+        <div className="section-header">
+          <div className="section-title">All Records</div>
+          <div style={{ fontSize: 13, color: 'var(--text2)' }}>{records.length} total records</div>
+        </div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Subject</th><th>Category</th><th>Contributor</th><th>Date</th><th>State</th></tr></thead>
+              <tbody>
+                {records.map(r => (
+                  <tr key={r.id}>
+                    <td style={{ fontFamily: 'Space Grotesk', fontSize: 12, color: 'var(--text3)' }}>{r.id}</td>
+                    <td><div style={{ fontWeight: 500 }}>{r.subject}</div><div style={{ fontSize: 12, color: 'var(--text3)' }}>{r.subjectId}</div></td>
+                    <td><span className="tag">{r.category}</span></td>
+                    <td style={{ color: 'var(--text2)' }}>{r.contributor}</td>
+                    <td style={{ color: 'var(--text2)' }}>{r.date}</td>
+                    <td><StateBadge state={r.state} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+
+    certificates: (
+      <div className="page">
+        <div className="section-title" style={{ marginBottom: 20 }}>Certificates</div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Certificate ID</th><th>Name</th><th>NID</th><th>Issued</th><th>Expires</th><th>Status</th></tr></thead>
+              <tbody>
+                {certs.map(c => (
+                  <tr key={c.id}>
+                    <td style={{ fontFamily: 'Space Grotesk', fontSize: 12, color: 'var(--accent)' }}>{c.id}</td>
+                    <td style={{ fontWeight: 500 }}>{c.name}</td>
+                    <td style={{ color: 'var(--text2)' }}>{c.nid}</td>
+                    <td style={{ color: 'var(--text2)' }}>{c.issued}</td>
+                    <td style={{ color: 'var(--text2)' }}>{c.expires}</td>
+                    <td><span className={`badge ${c.status === 'valid' ? 'badge-verified' : 'badge-rejected'}`}>{c.status === 'valid' ? '✓ Valid' : '✕ Expired'}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+
+    users: (
+      <div className="page">
+        <div className="section-title" style={{ marginBottom: 20 }}>Platform Users</div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Type</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                {[
+                  { name: 'Thomas Kaujeua', type: 'Business Admin', org: 'MegaDrive Fleet', joined: '2025-08-14' },
+                  { name: 'Petrus Hamutenya', type: 'Individual', org: '—', joined: '2025-09-01' },
+                  { name: 'Selma Iipumbu', type: 'Individual', org: '—', joined: '2026-01-12' },
+                  { name: 'Ndapanda Shipanga', type: 'Individual (Subject)', org: '—', joined: '2025-09-05' },
+                  { name: 'Reviewer Bayo', type: 'TrustNet Staff', org: 'Internal', joined: '2025-07-01' },
+                ].map((u, i) => (
+                  <tr key={i}>
+                    <td><div className="inline-avatar"><Avatar name={u.name} size={28} /><span style={{ fontWeight: 500 }}>{u.name}</span></div></td>
+                    <td><span className="tag">{u.type}</span></td>
+                    <td style={{ color: 'var(--text2)' }}>{u.joined}</td>
+                    <td><span className="badge badge-verified">Active</span></td>
+                    <td><button className="btn btn-ghost btn-sm" onClick={() => showToast(`Viewing profile: ${u.name}`)}>View</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+
+    audit: (
+      <div className="page">
+        <div className="section-header">
+          <div className="section-title">Audit Log</div>
+          <div style={{ fontSize: 13, color: 'var(--text2)' }}>Tamper-evident. All actions logged.</div>
+        </div>
+        <div className="card">
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Action</th><th>Actor</th><th>Target</th><th>Timestamp</th></tr></thead>
+              <tbody>
+                {audit.map(a => (
+                  <tr key={a.id}>
+                    <td style={{ color: 'var(--text3)', fontFamily: 'Space Grotesk', fontSize: 12 }}>{a.id}</td>
+                    <td style={{ fontWeight: 500 }}>{a.action}</td>
+                    <td style={{ color: 'var(--text2)' }}>{a.actor}</td>
+                    <td style={{ color: 'var(--accent)', fontFamily: 'Space Grotesk', fontSize: 12 }}>{a.target}</td>
+                    <td style={{ color: 'var(--text3)', fontSize: 12 }}>{a.time}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    ),
+
+    config: (
+      <div className="page">
+        <div className="section-title" style={{ marginBottom: 20 }}>System Configuration</div>
+        <div className="two-col">
+          <div>
+            <div className="card" style={{ marginBottom: 16 }}>
+              <div className="card-header"><div className="card-title">Submission Settings</div></div>
+              <div className="card-body">
+                {[
+                  { label: 'Subject response window (business days)', key: 'responseWindow' },
+                  { label: 'Review SLA (business days)', key: 'reviewSLA' },
+                  { label: 'Resolution contributor window (business days)', key: 'resolutionWindow' },
+                  { label: 'Certificate validity (days)', key: 'certValidity' },
+                  { label: 'Contributor rejection threshold (per 90 days)', key: 'rejectionThreshold' },
+                ].map(f => (
+                  <div key={f.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
+                    <span style={{ color: 'var(--text2)' }}>{f.label}</span>
+                    <input className="form-control" value={configValues[f.key]} onChange={e => setConfigValues(v => ({...v, [f.key]: e.target.value}))} style={{ width: 60, textAlign: 'center', padding: '5px 8px' }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div>
+            <div className="card" style={{ marginBottom: 16 }}>
+              <div className="card-header"><div className="card-title">Feature Flags</div></div>
+              <div className="card-body">
+                {[
+                  { label: 'Public certificate verification', key: 'publicVerify' },
+                  { label: 'SMS notifications', key: 'sms' },
+                  { label: 'Automated ID check (OCR)', key: 'ocr' },
+                  { label: 'Afrikaans language option', key: 'afrikaans' },
+                  { label: 'API access (Enterprise)', key: 'api' },
+                ].map(f => (
+                  <div key={f.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
+                    <span style={{ color: 'var(--text2)' }}>{f.label}</span>
+                    <label className="switch">
+                      <input type="checkbox" checked={features[f.key]} onChange={e => setFeatures(v => ({...v, [f.key]: e.target.checked}))} />
+                      <span className="slider" />
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="card">
+              <div className="card-header"><div className="card-title">Pricing</div></div>
+              <div className="card-body">
+                {[
+                  { label: 'Basic tier (N$/mo)', key: 'basic' },
+                  { label: 'Business tier (N$/mo)', key: 'business' },
+                  { label: 'Enterprise tier (N$/mo)', key: 'enterprise' },
+                  { label: 'Clearance certificate (N$)', key: 'cert' },
+                ].map(f => (
+                  <div key={f.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid var(--border)', fontSize: 13 }}>
+                    <span style={{ color: 'var(--text2)' }}>{f.label}</span>
+                    <input className="form-control" value={pricing[f.key]} onChange={e => setPricing(v => ({...v, [f.key]: e.target.value}))} style={{ width: 80, textAlign: 'right', padding: '5px 8px' }} />
+                  </div>
+                ))}
+                <button className="btn btn-primary btn-sm" style={{ marginTop: 14 }} onClick={saveConfig}>Save Configuration</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+  };
+
+  return (
+    <AppShell portal="admin" onBack={onBack} nav={nav} user={{ name: 'Tangeni Nghuulile', role: 'Platform Administrator' }} page={page} setPage={setPage}
+      notifications={{ records: records.filter(r=>r.state==='pending').length }}
+      topbarRight={<><span style={{ fontSize: 12, color: 'var(--text2)' }}>TrustNet Admin</span><span className="badge" style={{ background: 'rgba(124,58,237,0.10)', color: '#7c3aed', border: '1px solid rgba(124,58,237,0.2)' }}>Root Access</span></>}
+    >
+      {pages[page]}
+
+      {modal?.type === 'editSub' && (
+        <div className="modal-overlay" onClick={() => setModal(null)}>
+          <div className="modal" style={{ maxWidth: 440 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-header"><div className="modal-title">Manage — {modal.sub.name}</div><div className="close-btn" onClick={() => setModal(null)}>✕</div></div>
+            <div className="modal-body">
+              <div className="form-group"><label className="form-label">Subscription Tier</label>
+                <select className="form-control" value={editSubForm.tier} onChange={e => setEditSubForm(f => ({...f, tier: e.target.value}))}>
+                  <option value="basic">Basic</option>
+                  <option value="business">Business</option>
+                  <option value="enterprise">Enterprise</option>
+                </select>
+              </div>
+              <div className="form-group"><label className="form-label">Status</label>
+                <select className="form-control" value={editSubForm.status} onChange={e => setEditSubForm(f => ({...f, status: e.target.value}))}>
+                  <option value="active">Active</option>
+                  <option value="suspended">Suspended</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+              <div className="form-group"><label className="form-label">Notes (internal)</label><textarea className="form-control" rows={3} placeholder="Add internal notes..." /></div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-danger btn-sm" onClick={() => { setSubscribers(ss => ss.filter(s => s.id !== modal.sub.id)); setModal(null); showToast('Account suspended', ''); }}>Suspend Account</button>
+              <button className="btn btn-ghost" onClick={() => setModal(null)}>Cancel</button>
+              <button className="btn btn-primary" onClick={saveSubChanges}>Save Changes</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modal?.type === 'addSub' && (
+        <div className="modal-overlay" onClick={() => setModal(null)}>
+          <div className="modal" style={{ maxWidth: 440 }} onClick={e => e.stopPropagation()}>
+            <div className="modal-header"><div className="modal-title">Add Subscriber</div><div className="close-btn" onClick={() => setModal(null)}>✕</div></div>
+            <div className="modal-body">
+              <div className="form-group"><label className="form-label">Business Name</label><input className="form-control" placeholder="Registered business name" value={subForm.name} onChange={e => setSubForm(f => ({...f, name: e.target.value}))} /></div>
+              <div className="form-group"><label className="form-label">Business Reg. Number</label><input className="form-control" placeholder="BRN-XXXX-XXXXX" value={subForm.reg} onChange={e => setSubForm(f => ({...f, reg: e.target.value}))} /></div>
+              <div className="form-group"><label className="form-label">Primary Contact Email</label><input className="form-control" type="email" placeholder="admin@business.na" value={subForm.email} onChange={e => setSubForm(f => ({...f, email: e.target.value}))} /></div>
+              <div className="form-group"><label className="form-label">Subscription Tier</label>
+                <select className="form-control" value={subForm.tier} onChange={e => setSubForm(f => ({...f, tier: e.target.value}))}>
+                  <option>Basic</option><option>Business</option><option>Enterprise</option>
+                </select>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <button className="btn btn-ghost" onClick={() => setModal(null)}>Cancel</button>
+              <button className="btn btn-primary" onClick={addSubscriber}>Create Account</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <ToastContainer toasts={toasts} />
+    </AppShell>
+  );
+}
+
+// ─── APP ROOT ─────────────────────────────────────────────────────────────────
+
+function App() {
+  const [portal, setPortal] = useState(null);
+  if (!portal) return <Landing onEnter={setPortal} />;
+  if (portal === 'business') return <BusinessPortal onBack={() => setPortal(null)} />;
+  if (portal === 'individual') return <IndividualPortal onBack={() => setPortal(null)} />;
+  if (portal === 'reviewer') return <ReviewerPortal onBack={() => setPortal(null)} />;
+  if (portal === 'admin') return <AdminPortal onBack={() => setPortal(null)} />;
+  return null;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
